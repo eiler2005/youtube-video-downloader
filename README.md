@@ -1,10 +1,23 @@
-# Media Saver
+<h1 align="center">
+  <img src="docs/assets/youtube-video-downloader-hero.jpg" alt="YouTube video downloader — Media Saver for Chrome" width="1280">
+</h1>
 
-[Русский](README.ru.md) · [简体中文](README.zh-CN.md)
+<p align="center"><strong>Save eligible YouTube videos as MP4 or WebM with audio.</strong><br>
+Free for desktop Chrome. Choose the quality, save to your folder, and follow the download in your browser.</p>
+<p align="center">
+  <a href="https://github.com/eiler2005/youtube-video-downloader/releases/latest"><strong>Download for Chrome</strong></a>
+  · <a href="#install">Installation</a>
+  · <a href="README.ru.md">Русский</a>
+  · <a href="README.zh-CN.md">简体中文</a>
+</p>
+<p align="center">
+  <a href="https://github.com/eiler2005/youtube-video-downloader/actions/workflows/ci.yml"><img src="https://github.com/eiler2005/youtube-video-downloader/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  · <a href="LICENSE">MIT license</a>
+</p>
 
-Save eligible YouTube videos with audio as MP4 or WebM in desktop Chrome. Choose an available quality and a destination, then follow progress in a separate tab. **Free to use, with every feature included.**
-
-[Download the Chrome ZIP from GitHub Releases](https://github.com/eiler2005/youtube-video-downloader/releases/latest)
+- **Choose the quality and format.** Available tracks can include 720p or 1080p.
+- **Keep control of the download.** See progress and estimated time remaining, and pause, resume, or cancel from the save tab.
+- **Save straight to the folder you choose.** Chrome combines separate audio and video tracks locally when needed.
 
 ## Install
 
