@@ -1,5 +1,7 @@
 # Troubleshooting
 
+[简体中文](zh-CN/USAGE.md#常见问题)
+
 | Symptom | What to check |
 |---|---|
 | Popup cannot identify the video | Reload the video page after installing or updating, begin playback, and open the popup again. |

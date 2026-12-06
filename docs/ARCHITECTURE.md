@@ -1,5 +1,7 @@
 # Architecture
 
+[简体中文](zh-CN/ARCHITECTURE.md)
+
 ```mermaid
 flowchart LR
   Page["YouTube tab and recent playback metadata"] --> Popup["Toolbar popup and format selection"]

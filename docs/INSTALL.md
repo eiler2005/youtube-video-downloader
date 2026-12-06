@@ -1,5 +1,7 @@
 # Install and update
 
+[简体中文](zh-CN/INSTALL.md)
+
 Requires desktop Chrome 131 or later. [Download the free Chrome ZIP](https://github.com/eiler2005/youtube-video-downloader/releases/latest/download/media-saver-chrome.zip) from [GitHub Releases](https://github.com/eiler2005/youtube-video-downloader/releases/latest).
 
 1. Extract the archive to a permanent folder.

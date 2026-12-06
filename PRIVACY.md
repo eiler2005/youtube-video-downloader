@@ -1,5 +1,7 @@
 # Privacy and permissions
 
+[简体中文](docs/zh-CN/PRIVACY.md)
+
 Media Saver has no project-operated processing server or analytics. Chrome sends media requests to Google's video servers. Track combination happens locally.
 
 | Access | Purpose |
