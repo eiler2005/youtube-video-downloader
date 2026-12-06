@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Save video · Media Saver</title>
+<link rel="stylesheet" href="styles.css">
+<body class="job">
+<main>
+  <header class="toolbar">
+    <img src="icons/icon-32.png" width="24" height="24" alt="">
+    <span>Media Saver</span>
+    <select id="language" data-i18n-label="language" aria-label="Interface language">
+      <option value="en" lang="en">English</option>
+      <option value="ru" lang="ru">Русский</option>
+    </select>
+  </header>
+  <section class="card" aria-labelledby="title">
+    <h1 id="title">Save video</h1>
+    <p id="format" class="muted" hidden></p>
+    <div class="status-row">
+      <p id="status" role="status">Checking tracks…</p>
+      <span id="percent" class="percent" hidden></span>
+    </div>
+    <progress id="progress" max="100" data-i18n-label="progress" hidden></progress>
+    <p id="bytes" class="muted" hidden></p>
+    <dl id="download-time" class="metrics" hidden>
+      <div><dt id="elapsed-label"></dt><dd id="elapsed"></dd></div>
+      <div id="remaining-metric"><dt id="remaining-label"></dt><dd id="remaining"></dd></div>
+    </dl>
+    <dl id="saved" hidden>
+      <dt data-i18n="file">File</dt>
+      <dd id="saved-file"></dd>
+      <dt data-i18n="folder">Folder</dt>
+      <dd id="saved-folder" aria-live="polite"></dd>
+    </dl>
+    <p id="folder-message" role="status" hidden></p>
+    <div class="actions">
+      <button id="cancel" type="button" class="quiet" data-i18n="cancel" hidden>Cancel</button>
+      <button id="pause" type="button" hidden>Pause</button>
+      <button id="start" type="button" class="primary" data-i18n="save" hidden>Save file</button>
+      <button id="folder" type="button" data-i18n="verifyFolder" hidden>Confirm folder</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="job.mjs"></script>
+</body>
+</html>

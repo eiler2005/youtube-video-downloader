@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Saver</title>
+<link rel="stylesheet" href="styles.css">
+<body class="popup">
+<main>
+  <header class="toolbar">
+    <img src="icons/icon-32.png" width="24" height="24" alt="">
+    <h1>Media Saver</h1>
+    <select id="language" data-i18n-label="language" aria-label="Interface language">
+      <option value="en" lang="en">English</option>
+      <option value="ru" lang="ru">Русский</option>
+    </select>
+  </header>
+  <p id="message" role="status">Checking the open video…</p>
+  <label id="quality-label" for="quality" data-i18n="quality" hidden>Video quality</label>
+  <select id="quality" hidden></select>
+  <p id="hint" class="muted" hidden></p>
+  <div class="actions">
+    <button id="download" class="primary" type="button" data-i18n="download" hidden>Download</button>
+  </div>
+</main>
+<script type="module" src="popup.mjs"></script>
+</body>
+</html>

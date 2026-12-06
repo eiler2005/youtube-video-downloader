@@ -1,0 +1,8 @@
+{
+  "name": "youtube-media-saver",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "icons": "uv run --with pillow python scripts/make_icons.py"
+  }
+}

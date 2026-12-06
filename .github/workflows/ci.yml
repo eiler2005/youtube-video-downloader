@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run tests with Chrome
+        run: |
+          chrome="$(command -v google-chrome)"
+          test -x "$chrome"
+          YTMS_CHROME="$chrome" npm test
+      - name: Build and verify release assets
+        run: |
+          python3 scripts/package-release.py
+          cd dist
+          sha256sum -c SHA256SUMS.txt
