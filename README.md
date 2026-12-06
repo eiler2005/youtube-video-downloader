@@ -21,9 +21,9 @@ Save eligible video as MP4 or WebM with audio. Choose the quality, save to your 
 
 ## See it in action
 
-Watch a 20-second demo of selecting 720p, saving an MP4, and playing the saved file.
+Watch a 20-second demo of selecting 720p, saving an MP4, and playing the original Alpine dusk clip.
 
-https://github.com/user-attachments/assets/a90fa35d-7d91-4e18-bbc3-3c97d63477b3
+https://github.com/user-attachments/assets/e304d109-42f7-4f82-b51a-1d2262527952
 
 [How the demo was recorded](docs/demo/README.md)
 

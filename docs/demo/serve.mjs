@@ -16,7 +16,7 @@ const chromeSetup = `<script>
     },
     scripting: {
       async executeScript() { return [{ result: {
-        id: "fixture0001", title: "Studio colour test",
+        id: "fixture0001", title: "Alpine dusk",
         formats: [1080, 720].map(height => ({ height, url: clip + height,
           mime: 'video/mp4; codecs="avc1.640028, mp4a.40.2"', length: ${media.length} })),
       } }]; },

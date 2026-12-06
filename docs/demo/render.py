@@ -12,10 +12,15 @@ sample = dist / "demo-source.mp4"
 command = [get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y"]
 
 if sys.argv[1:] == ["sample"]:
+    motion = (
+        "scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
+        "zoompan=z=1+on*0.00034:x=iw/2-iw/zoom/2:y=ih/2-ih/zoom/2:d=144:s=1280x720:fps=24"
+    )
+    chord = "aevalsrc=0.012*sin(2*PI*130.81*t)+0.009*sin(2*PI*196*t)+0.007*sin(2*PI*261.63*t):s=48000"
     command += [
-        "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=24",
-        "-f", "lavfi", "-i", "sine=frequency=523.25:sample_rate=48000",
-        "-t", "6", "-af", "volume=0.25,afade=t=in:d=0.15,afade=t=out:st=5.6:d=0.4",
+        "-i", str(demo / "../assets/alpine-dusk.jpg"), "-f", "lavfi", "-i", chord,
+        "-t", "6", "-vf", motion, "-pix_fmt", "yuv420p",
+        "-af", "afade=t=in:d=0.5,afade=t=out:st=4.5:d=0.5",
         "-c:v", "libx264", "-crf", "24", "-c:a", "aac", "-movflags", "+faststart", str(sample),
     ]
 else:
