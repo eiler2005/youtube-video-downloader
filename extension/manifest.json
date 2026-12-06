@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Media Saver",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "minimum_chrome_version": "131",
   "description": "Save YouTube videos as MP4 or WebM, with quality selection, progress, pause, and cancel.",
   "icons": {

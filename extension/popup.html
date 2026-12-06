@@ -21,6 +21,11 @@
   <div class="actions">
     <button id="download" class="primary" type="button" data-i18n="download" hidden>Download</button>
   </div>
+  <details id="scratch">
+    <summary data-i18n="temporaryFiles">Temporary files</summary>
+    <p id="scratch-status" class="muted" role="status"></p>
+    <button id="scratch-clean" type="button" data-i18n="cleanScratch" hidden>Clear interrupted downloads</button>
+  </details>
 </main>
 <script type="module" src="popup.mjs"></script>
 </body>

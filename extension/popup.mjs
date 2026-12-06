@@ -2,6 +2,7 @@ import { createLocale } from "./i18n.mjs";
 import { readPlayer, offers, fileName, sizeText } from "./formats.mjs";
 import { verifyOffers } from "./media.mjs";
 import { readSabrSession } from "./sabr.mjs";
+import { scratchFiles } from "./scratch.mjs";
 
 const message = document.querySelector("#message");
 const select = document.querySelector("#quality");
@@ -13,6 +14,32 @@ const locale = createLocale(renderFormats);
 const { t } = locale;
 const show = (node, key) => locale.set(node, () => t(key));
 show(message, "checkVideo");
+
+const scratch = document.querySelector("#scratch");
+const scratchStatus = document.querySelector("#scratch-status");
+const scratchClean = document.querySelector("#scratch-clean");
+
+async function updateScratch(clean = false) {
+  if (scratchClean.disabled) return;
+  scratchClean.disabled = true;
+  show(scratchStatus, "checkingScratch");
+  try {
+    const result = await scratchFiles(clean);
+    scratchClean.hidden = clean ? !result.failed : !result.count && !result.failed;
+    locale.set(scratchStatus, () => {
+      const key = clean ? "clearedScratch" : result.count ? "foundScratch" : "noScratch";
+      const message = t(key, sizeText(result.bytes, locale.lang));
+      return result.failed ? message + " " + t("scratchError") : message;
+    });
+  } catch {
+    show(scratchStatus, "scratchError");
+  } finally {
+    scratchClean.disabled = false;
+  }
+}
+
+scratch.addEventListener("toggle", () => { if (scratch.open) void updateScratch(); });
+scratchClean.addEventListener("click", () => void updateScratch(true));
 
 function renderFormats() {
   const selected = select.value;

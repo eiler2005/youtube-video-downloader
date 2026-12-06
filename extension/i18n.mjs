@@ -1,5 +1,11 @@
 const messages = {
   en: {
+    temporaryFiles: "Temporary files", cleanScratch: "Clear interrupted downloads",
+    checkingScratch: "Checking browser storage…",
+    noScratch: "No interrupted downloads to clear.",
+    foundScratch: (size) => "Interrupted downloads use " + size + " in browser storage.",
+    clearedScratch: (size) => "Cleared " + size + " from browser storage.",
+    scratchError: "Some temporary files could not be checked or cleared.",
     language: "Interface language", quality: "Video quality", progress: "Save progress",
     checkVideo: "Checking the open video…", openVideo: "Open a YouTube video and click the extension again.",
     recording: "Open the recording after the livestream ends.",
@@ -36,6 +42,12 @@ const messages = {
     emptyTrack: "One of the tracks is empty.",
   },
   ru: {
+    temporaryFiles: "Временные файлы", cleanScratch: "Очистить остатки прерванных загрузок",
+    checkingScratch: "Проверяем хранилище браузера…",
+    noScratch: "Остатков прерванных загрузок нет.",
+    foundScratch: (size) => "Прерванные загрузки занимают " + size + " в хранилище браузера.",
+    clearedScratch: (size) => "Освобождено в хранилище браузера — " + size + ".",
+    scratchError: "Часть временных файлов не удалось проверить или очистить.",
     language: "Язык интерфейса", quality: "Качество видео", progress: "Прогресс сохранения",
     checkVideo: "Проверяем открытое видео…", openVideo: "Откройте видео на YouTube и нажмите значок ещё раз.",
     recording: "Откройте запись после окончания трансляции.",

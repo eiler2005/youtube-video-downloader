@@ -15,7 +15,7 @@ if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
 paths = [
     "manifest.json", "popup.html", "job.html", "styles.css", "sabr-session.js",
     "download-time.mjs", "formats.mjs", "i18n.mjs", "job.mjs", "media.mjs",
-    "mux.mjs", "popup.mjs", "sabr.mjs",
+    "mux.mjs", "popup.mjs", "sabr.mjs", "scratch.mjs",
     *manifest["icons"].values(),
     "vendor/googlevideo.min.mjs", "vendor/mediabunny.min.mjs",
     "vendor/LICENSE-bufbuild", "vendor/LICENSE-googlevideo", "vendor/LICENSE-mediabunny",
@@ -25,7 +25,7 @@ entries.update({name: root / name for name in ("LICENSE", "THIRD_PARTY_NOTICES.m
 
 output = root / "dist"
 output.mkdir(exist_ok=True)
-archive = output / f"media-saver-chrome-v{version}.zip"
+archive = output / "media-saver-chrome.zip"
 with ZipFile(archive, "w") as package:
     for name, path in sorted(entries.items()):
         entry = ZipInfo(name)

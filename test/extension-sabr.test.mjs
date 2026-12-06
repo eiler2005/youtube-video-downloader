@@ -70,6 +70,14 @@ test("SABR probes and writes a playable MP4 from two UMP tracks, then removes sc
     return new Response(response, { headers: { "Content-Type": "application/vnd.yt-ump" } });
   });
   const removed = [];
+  const originalLocks = Object.getOwnPropertyDescriptor(navigator, "locks");
+  Object.defineProperty(navigator, "locks", { configurable: true, value: {
+    request: (_name, run) => run(),
+  } });
+  t.after(() => {
+    if (originalLocks) Object.defineProperty(navigator, "locks", originalLocks);
+    else delete navigator.locks;
+  });
   Object.defineProperty(navigator, "storage", { configurable: true, value: {
     async getDirectory() {
       return {

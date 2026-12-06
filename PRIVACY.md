@@ -10,4 +10,4 @@ Media Saver has no project-operated processing server or analytics. Chrome sends
 | `https://*.googlevideo.com/*` | Verify media responses and retrieve eligible media. |
 | Chrome file and folder pickers | Save to a user-selected file and optionally confirm the chosen folder. |
 
-The browser stores the interface language locally. Temporary tracks in origin-private storage are normally removed after completion, cancellation or a handled error. An abrupt shutdown can leave temporary data in the profile. Removing the extension clears its browser data.
+The browser stores the interface language locally. Temporary tracks in origin-private storage are normally removed after completion, cancellation or a handled error. After an abrupt shutdown, use **Temporary files** in the toolbar popup to review and remove interrupted jobs. The cleanup holds a browser lock on each directory, so active jobs are skipped. It accesses only the extension's private browser storage.

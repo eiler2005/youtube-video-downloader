@@ -10,4 +10,4 @@
 | Disk space is low | Separate tracks may use temporary browser storage in addition to the output file. Cancel the job and free space before retrying. |
 | Download interrupted | Start a new job after closing the interrupted save tab. A pause lasts only while that job remains open. |
 
-Crash leftovers may occupy extension storage. Removing the extension clears its browser data, including preferences. Finish active jobs before doing so. [Privacy details](../PRIVACY.md)
+If Chrome or the save tab closed unexpectedly, open **Temporary files** in the toolbar popup. Review the space used by interrupted jobs and choose **Clear interrupted downloads** to reclaim it. Active jobs, saved videos, and preferences are outside this cleanup. [Privacy details](../PRIVACY.md)

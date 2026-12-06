@@ -140,6 +140,10 @@ export async function probeSabr(session, options, signal) {
 
 export async function saveSabr(session, options, writable, settings) {
   const name = "ytms-sabr-" + crypto.randomUUID();
+  return navigator.locks.request(name, () => saveSabrTracks(name, session, options, writable, settings));
+}
+
+async function saveSabrTracks(name, session, options, writable, settings) {
   const transfer = new AbortController();
   const signal = AbortSignal.any([settings.signal, transfer.signal]);
   let root;

@@ -54,6 +54,49 @@ const popupVerify = `<script type="module">
       throw new Error("Unexpected quality list: " + labels.join(","));
     }
     if (document.documentElement.lang !== "en" || download.textContent !== "Download") throw new Error("English is not the default");
+    const root = await navigator.storage.getDirectory();
+    const stale = "ytms-sabr-00000000-0000-4000-8000-000000000001";
+    const active = "ytms-sabr-00000000-0000-4000-8000-000000000002";
+    const other = "unrelated";
+    for (const name of [stale, active, other]) {
+      const directory = await root.getDirectoryHandle(name, { create: true });
+      const file = await (await directory.getFileHandle("video", { create: true })).createWritable();
+      await file.write(new Uint8Array(1024 * 1024));
+      await file.close();
+    }
+    const locked = Promise.withResolvers();
+    const release = Promise.withResolvers();
+    const operation = navigator.locks.request(active, () => {
+      locked.resolve();
+      return release.promise;
+    });
+    await locked.promise;
+    try {
+      const scratch = document.querySelector("#scratch");
+      const clean = document.querySelector("#scratch-clean");
+      const status = document.querySelector("#scratch-status");
+      const waitFor = async (condition) => {
+        for (let attempt = 0; attempt < 100; attempt++) {
+          if (condition()) return;
+          await new Promise(resolve => setTimeout(resolve, 25));
+        }
+        throw new Error(status.textContent);
+      };
+      scratch.open = true;
+      await waitFor(() => !clean.hidden && !clean.disabled);
+      if (!status.textContent.includes("use 1 MiB")) throw new Error(status.textContent);
+      clean.click();
+      await waitFor(() => clean.hidden && !clean.disabled);
+      if (!status.textContent.includes("Cleared 1 MiB")) throw new Error(status.textContent);
+      const names = [];
+      for await (const name of root.keys()) names.push(name);
+      if (names.includes(stale) || !names.includes(active) || !names.includes(other)) {
+        throw new Error("Cleanup deleted the wrong entries");
+      }
+    } finally {
+      release.resolve();
+      await operation;
+    }
     quality.selectedIndex = 1;
     const language = document.querySelector("#language");
     language.value = "ru";

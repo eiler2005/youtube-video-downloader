@@ -60,3 +60,5 @@ button:not(:disabled):hover { filter: brightness(.9); }
 .popup #message { font-weight: 600; }
 .popup label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 650; }
 .popup .actions:has(button[hidden]) { display: none; }
+.popup details { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 10px; }
+.popup summary { cursor: pointer; color: var(--muted); }

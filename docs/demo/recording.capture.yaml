@@ -1,0 +1,11 @@
+capture: 1
+title: Save a video in Chrome
+url: http://127.0.0.1:4177/popup.html
+viewport: { width: 960, height: 540, scale: 1, mobile: false }
+fps: 15
+duration: 20
+steps:
+  - { at: 2, do: tap, selector: '#choose-720' }
+  - { at: 4, do: tap, selector: '#download', navigate: true }
+  - { at: 7, do: tap, selector: '#start' }
+  - { at: 14, do: tap, selector: '#play-saved' }
