@@ -1,6 +1,6 @@
 # Product demo
 
-The 20-second recording uses the real popup and save pages in Chrome, driven by Storygro. A loopback server supplies a synthetic 720p clip with an original test tone. The harness supplies playback metadata and a test save location in Chrome's private storage. The save page writes the MP4 and playback reads back that saved file. The edit mixes the source test tone at the playback cue. The demonstration uses no YouTube account or third-party video.
+The 20-second recording uses the real popup and save pages in Chrome, driven by Storygro. A loopback server supplies a synthetic 720p clip with an original test tone and throttles the transfer so progress is readable. The harness selects 720p in the popup's quality control, supplies playback metadata and a test save location in Chrome's private storage, and opens the file written by the save page in a separate demo player. The edit mixes the source test tone at the playback cue. The demonstration uses no YouTube account or third-party video.
 
 To reproduce with Node.js 22, Chrome, uv, and an installed [Storygro checkout](https://github.com/eiler2005/Storygro), run these from the root of this repository.
 

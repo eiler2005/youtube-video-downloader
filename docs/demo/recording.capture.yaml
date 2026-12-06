@@ -5,7 +5,7 @@ viewport: { width: 960, height: 540, scale: 1, mobile: false }
 fps: 15
 duration: 20
 steps:
-  - { at: 2, do: tap, selector: '#choose-720' }
+  - { at: 2, do: tap, selector: '#quality' }
   - { at: 4, do: tap, selector: '#download', navigate: true }
   - { at: 7, do: tap, selector: '#start' }
-  - { at: 14, do: tap, selector: '#play-saved' }
+  - { at: 15, do: tap, selector: '#play-saved' }

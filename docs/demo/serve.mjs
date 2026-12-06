@@ -50,23 +50,30 @@ const skin = `<style>
   .popup main { position: absolute; width: 355px; right: 42px; top: 100px; background: #fff; border-radius: 16px; }
   .job main { margin-top: 20px; color: #222228; }
   .job .toolbar { color: white; }
-  #play-saved { margin: 0 0 0 12px; }
-  #saved-video { position: fixed; width: 600px; top: 92px; left: 180px; border-radius: 12px; background: #000; }
+  #play-saved { position: fixed; top: 10px; right: 24px; color: white; border-color: #b6c1d5; }
+  #playback { margin: 6px auto; width: 708px; color: white; }
+  #playback h1 { font-size: 24px; margin-bottom: 4px; }
+  #playback p { color: #b6c1d5; margin: 0 0 14px; }
+  #saved-video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
 </style>`;
 const controls = `<script>
   const quality = document.querySelector("#quality");
-  if (quality) document.querySelector("#choose-720").onclick = () => {
+  if (quality) quality.addEventListener("click", () => {
     const selected = [...quality.options].find(option => option.textContent.startsWith("720p"));
     if (selected) quality.value = selected.value;
-  };
+  }, { once: true });
   const play = document.querySelector("#play-saved");
   if (play) {
     const result = document.querySelector("#saved");
     new MutationObserver(() => { play.hidden = result.hidden; }).observe(result, { attributes: true });
     play.onclick = async () => {
       const video = document.querySelector("#saved-video");
-      video.src = URL.createObjectURL(await savedHandle.getFile());
-      video.hidden = false;
+      const file = await savedHandle.getFile();
+      video.src = URL.createObjectURL(file);
+      document.querySelector("#playback-name").textContent = file.name;
+      document.querySelector("main").hidden = true;
+      play.hidden = true;
+      document.querySelector("#playback").hidden = false;
       video.muted = true;
       await video.play();
     };
@@ -80,7 +87,7 @@ const server = createServer(async (req, res) => {
     if (req.headers.range !== "bytes=0-") return res.end(media);
     const pieces = 8;
     for (let i = 0; i < pieces; i++) {
-      await new Promise(resolve => setTimeout(resolve, i ? 130 : 0));
+      await new Promise(resolve => setTimeout(resolve, i ? 370 : 0));
       res.write(media.subarray(Math.floor(i * media.length / pieces), Math.floor((i + 1) * media.length / pieces)));
     }
     return res.end();
@@ -91,11 +98,11 @@ const server = createServer(async (req, res) => {
     const page = await readFile(new URL(path.slice(1), extension), "utf8");
     const scenery = '<div class="demo-label">MEDIA SAVER &nbsp; / &nbsp; LOCAL BROWSER DEMO</div>' +
       (popup ? '<img class="demo-image" src="/preview.jpg" alt="Project cover">' : '');
-    const extra = popup ? '<button id="choose-720" type="button">Select 720p</button>' :
-      '<video id="saved-video" controls loop hidden></video>';
-    const layout = popup ? page : page.replace('<div class="actions">', '<div class="actions">' +
-      '<button id="play-saved" class="primary" hidden>Play saved file</button>');
-    const html = layout.replace("</main>", extra + "</main>")
+    const playback = popup ? '' :
+      '<button id="play-saved" type="button" hidden>Demo · Open saved file</button>' +
+      '<section id="playback" hidden><h1>Playing the saved file</h1><p id="playback-name"></p>' +
+      '<video id="saved-video" loop></video></section>';
+    const html = page.replace("</main>", "</main>" + playback)
       .replace(/(<body[^>]*>)/, "$1" + chromeSetup + skin + scenery)
       .replace("</body>", controls + "</body>");
     return res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }).end(html);

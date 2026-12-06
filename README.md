@@ -21,9 +21,9 @@ Save eligible video as MP4 or WebM with audio. Choose the quality, save to your 
 
 ## See it in action
 
-[![Watch the 20-second demo of selecting 720p, saving an MP4, and playing the saved file](docs/assets/demo-preview.jpg)](https://github.com/eiler2005/youtube-video-downloader/releases/download/v0.3.5/youtube-video-downloader-demo.mp4)
+[![Watch the 20-second demo of selecting 720p, saving an MP4, and playing the saved file](docs/assets/demo-preview.jpg)](https://github.com/eiler2005/youtube-video-downloader/releases/download/v0.3.5/youtube-video-downloader-demo-v2.mp4)
 
-[Watch the MP4 demo](https://github.com/eiler2005/youtube-video-downloader/releases/download/v0.3.5/youtube-video-downloader-demo.mp4) · [How the demo was recorded](docs/demo/README.md)
+[Watch the MP4 demo](https://github.com/eiler2005/youtube-video-downloader/releases/download/v0.3.5/youtube-video-downloader-demo-v2.mp4) · [How the demo was recorded](docs/demo/README.md)
 
 ## Install
 
